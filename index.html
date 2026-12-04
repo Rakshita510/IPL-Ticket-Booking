@@ -9,12 +9,72 @@
 </head>
 <body>
 
-    <header>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2 class="logo">IPL 2026</h2>
+
+        <button class="hamburger" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#matches">Matches</a></li>
+            <li><a href="#bookingForm">Book Tickets</a></li>
+            <li><a href="#guidelines">Guidelines</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
         <h1>IPL 2026 Ticket Booking</h1>
         <p>Book Your Favourite IPL Match Tickets!</p>
     </header>
 
     <main>
+
+        <!-- Match Schedule -->
+        <section class="matches-section" id="matches">
+            <h2>Upcoming Matches</h2>
+
+            <div class="match-controls">
+                <label for="teamFilter">Filter by Team:</label>
+                <select id="teamFilter">
+                    <option value="all">All Teams</option>
+                    <option value="RCB">RCB</option>
+                    <option value="CSK">CSK</option>
+                    <option value="MI">MI</option>
+                    <option value="KKR">KKR</option>
+                </select>
+
+                <button id="gridView">Grid View</button>
+                <button id="listView">List View</button>
+            </div>
+
+            <div class="match-grid" id="matchContainer">
+
+                <div class="match-card" data-teams="RCB CSK">
+                    <h3>RCB vs CSK</h3>
+                    <p>Royal Challengers Bengaluru vs Chennai Super Kings</p>
+                    <p>Venue: Bengaluru</p>
+                </div>
+
+                <div class="match-card" data-teams="MI KKR">
+                    <h3>MI vs KKR</h3>
+                    <p>Mumbai Indians vs Kolkata Knight Riders</p>
+                    <p>Venue: Mumbai</p>
+                </div>
+
+                <div class="match-card" data-teams="RCB MI">
+                    <h3>RCB vs MI</h3>
+                    <p>Royal Challengers Bengaluru vs Mumbai Indians</p>
+                    <p>Venue: Bengaluru</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Booking Form -->
         <section class="booking-card" id="bookingForm">
             <h2>Book Your Tickets</h2>
 
@@ -38,6 +98,7 @@
             <input type="number" id="quantity" min="1" max="10" value="1">
         </section>
 
+        <!-- Booking Summary -->
         <section class="summary-card">
             <h2>Booking Summary</h2>
             <p>Match: <strong id="summaryMatch">Not selected</strong></p>
@@ -45,7 +106,34 @@
             <p>Quantity: <strong id="summaryQuantity">1</strong></p>
             <h2 id="total">Total: ₹0</h2>
         </section>
+
+        <!-- Guidelines -->
+        <section class="guidelines-section" id="guidelines">
+            <h2>Booking Guidelines</h2>
+
+            <div class="guidelines-grid">
+                <div class="guideline-card">
+                    <h3>1. Select Match</h3>
+                    <p>Choose your favourite IPL match before booking tickets.</p>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>2. Choose Stand</h3>
+                    <p>Select General, Premium or VIP according to your preference.</p>
+                </div>
+
+                <div class="guideline-card">
+                    <h3>3. Confirm Booking</h3>
+                    <p>Check your ticket quantity and total price in the summary.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <footer>
+        <p>© 2026 IPL Ticket Booking</p>
+    </footer>
 
     <script src="app.js"></script>
 </body>

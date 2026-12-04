@@ -35,21 +35,19 @@ function showToast(message) {
 }
 
 
-// Activity 7: Selector Forms and Live Interaction
+// Activity 7 and Activity 8
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Select form controls using DOM selectors
+    // Activity 7: Booking Form Elements
     const matchSelect = document.getElementById("match");
     const standSelect = document.getElementById("stand");
     const quantityInput = document.getElementById("quantity");
 
-    // Select Booking Summary elements
     const summaryMatch = document.getElementById("summaryMatch");
     const summaryStand = document.getElementById("summaryStand");
     const summaryQuantity = document.getElementById("summaryQuantity");
     const totalDisplay = document.getElementById("total");
 
-    // Ticket prices
     const prices = {
         General: 500,
         Premium: 1000,
@@ -58,10 +56,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Update Booking Summary
     function updateSummary() {
-
         const selectedMatch = matchSelect.value;
         const selectedStand = standSelect.value;
-        const quantity = Math.max(1, Math.min(10, Number(quantityInput.value) || 1));
+        const quantity = Math.max(
+            1,
+            Math.min(10, Number(quantityInput.value) || 1)
+        );
 
         quantityInput.value = quantity;
 
@@ -76,9 +76,70 @@ document.addEventListener("DOMContentLoaded", function () {
         showToast("Booking summary updated!");
     }
 
-    // Add change event listeners
     matchSelect.addEventListener("change", updateSummary);
     standSelect.addEventListener("change", updateSummary);
     quantityInput.addEventListener("change", updateSummary);
+
+
+    // Activity 8: Hamburger Menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+
+        if (navLinks.classList.contains("active")) {
+            menuToggle.textContent = "✕";
+        } else {
+            menuToggle.textContent = "☰";
+        }
+    });
+
+    // Close mobile menu after clicking a navigation link
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            menuToggle.textContent = "☰";
+        });
+    });
+
+
+    // Activity 8: Filter Matches by Team
+    const teamFilter = document.getElementById("teamFilter");
+    const matchContainer = document.getElementById("matchContainer");
+    const matchCards = document.querySelectorAll(".match-card");
+
+    teamFilter.addEventListener("change", function () {
+        const selectedTeam = teamFilter.value;
+
+        matchCards.forEach(function (card) {
+            const teams = card.dataset.teams.split(" ");
+
+            if (selectedTeam === "all" || teams.includes(selectedTeam)) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        showToast("Match filter updated!");
+    });
+
+
+    // Activity 8: Grid View
+    const gridView = document.getElementById("gridView");
+    const listView = document.getElementById("listView");
+
+    gridView.addEventListener("click", function () {
+        matchContainer.classList.remove("list-view");
+        showToast("Grid view selected!");
+    });
+
+
+    // Activity 8: List View
+    listView.addEventListener("click", function () {
+        matchContainer.classList.add("list-view");
+        showToast("List view selected!");
+    });
 
 });
