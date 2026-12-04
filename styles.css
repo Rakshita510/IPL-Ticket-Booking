@@ -1,16 +1,14 @@
 
-/* IPL 2026 TICKET BOOKING WEBSITE */
+/* IPL 2026 - Activity 7 Styling */
 
-/* 1. CSS Variables */
 :root {
     --primary: #061b49;
     --accent: #f5b400;
     --background: #f4f7fc;
-    --text: #222222;
     --white: #ffffff;
+    --text: #222222;
 }
 
-/* 2. General Styling */
 * {
     margin: 0;
     padding: 0;
@@ -18,308 +16,129 @@
     font-family: Arial, sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-
 body {
+    min-height: 100vh;
     background: var(--background);
     color: var(--text);
     line-height: 1.6;
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
 }
 
-/* 3. Navigation Bar */
+/* Header */
 header {
     background: var(--primary);
-    color: var(--white);
-    padding: 18px 5%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 5px solid var(--accent);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 header h1 {
     color: var(--accent);
-    font-size: 24px;
+    font-size: 32px;
+    margin-bottom: 8px;
 }
 
-nav a {
-    color: var(--white);
-    text-decoration: none;
-    font-weight: bold;
-    margin: 0 8px;
-    transition: 0.3s;
+header p {
+    font-size: 16px;
 }
 
-nav a:hover {
-    color: var(--accent);
+/* Main layout */
+main {
+    max-width: 1000px;
+    margin: 55px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
 }
 
-/* 4. Hero Section */
-body > section:nth-of-type(1) {
-    min-height: 480px;
-    margin-top: 70px;
-    background: linear-gradient(135deg, #061b49, #164b91);
-    color: var(--white);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
-}
-
-body > section:nth-of-type(1) h2 {
-    color: var(--accent);
-    font-size: 40px;
-    margin-bottom: 15px;
-}
-
-body > section:nth-of-type(1) p {
-    font-size: 18px;
-    margin-bottom: 20px;
-}
-
-body > section:nth-of-type(1) a {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--primary);
-    text-decoration: none;
-    padding: 12px 25px;
-    margin: 8px;
-    border-radius: 6px;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-body > section:nth-of-type(1) a:hover {
+/* Booking and summary cards */
+.booking-card,
+.summary-card {
     background: var(--white);
-    transform: translateY(-3px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+    border-top: 5px solid var(--accent);
 }
 
-/* 5. Common Section Styling */
-section {
-    padding: 60px 7%;
-}
-
-section h2 {
+.booking-card h2,
+.summary-card h2 {
     color: var(--primary);
-    text-align: center;
-    font-size: 30px;
+    font-size: 23px;
     margin-bottom: 25px;
 }
 
-section h3 {
+/* Form labels */
+label {
+    display: block;
+    font-weight: bold;
     color: var(--primary);
-    margin: 20px 0 10px;
+    margin: 18px 0 8px;
 }
 
-/* 6. About Section */
-#about {
-    background: var(--white);
-}
-
-#about ul {
-    margin: 10px 0 25px 25px;
-}
-
-#about li {
-    padding: 5px;
-}
-
-/* 7. Match Schedule */
-#matches {
-    background: var(--background);
-}
-
-#teamFilter {
-    padding: 10px;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
-    margin: 10px;
-}
-
-table {
+/* Dropdowns and quantity */
+select,
+input {
     width: 100%;
-    border-collapse: collapse;
-    background: var(--white);
-    margin: 20px 0;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    padding: 14px;
+    border: 1px solid #ccd3df;
     border-radius: 8px;
-    overflow: hidden;
-}
-
-th {
-    background: var(--primary);
-    color: var(--white);
-    padding: 15px;
-}
-
-td {
-    padding: 13px;
-    text-align: center;
-    border-bottom: 1px solid #dddddd;
-}
-
-tr:hover {
-    background: #fff5d6;
-}
-
-td a {
-    background: var(--accent);
-    color: var(--primary);
-    text-decoration: none;
-    padding: 7px 15px;
-    border-radius: 5px;
-    font-weight: bold;
-}
-
-/* 8. Booking Section */
-#booking {
-    background: #eaf0fa;
-    min-height: 100vh;
-    padding-top: 110px;
-    padding-bottom: 60px;
-}
-
-#booking form,
-#booking aside {
-    background: var(--white);
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    max-width: 600px;
-    width: 100%;
-    margin: 20px auto;
-}
-
-#booking label {
-    display: inline-block;
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-#booking input,
-#booking select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 5px;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
-}
-
-#booking input:focus,
-#booking select:focus {
-    outline: 2px solid var(--accent);
-}
-
-#booking button {
-    background: var(--primary);
-    color: var(--white);
-    border: none;
-    padding: 13px 25px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px 5px 0 0;
+    background: #fafcff;
+    font-size: 15px;
+    outline: none;
     transition: 0.3s;
 }
 
-#booking button:hover {
-    background: var(--accent);
+select:focus,
+input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 5px rgba(245,180,0,0.4);
+}
+
+/* Summary */
+.summary-card {
+    border-top-color: var(--primary);
+}
+
+.summary-card p {
+    padding: 14px 10px;
+    margin-bottom: 10px;
+    background: #f4f7fc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.summary-card strong {
     color: var(--primary);
 }
 
-#booking aside {
-    border-left: 5px solid var(--accent);
-}
-
-#booking aside p {
-    padding: 5px 0;
-}
-
-/* 9. My Bookings */
-#mybookings {
-    background: var(--white);
-}
-
-/* 10. Guidelines */
-#guidelines {
-    background: var(--background);
-}
-
-#guidelines article {
-    background: var(--white);
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 8px;
-    border-left: 5px solid var(--accent);
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
-
-/* 11. Footer */
-footer {
+#total {
     background: var(--primary);
-    color: var(--white);
+    color: var(--accent);
+    padding: 18px;
     text-align: center;
-    padding: 25px;
+    border-radius: 9px;
+    margin-top: 25px;
+    font-size: 25px;
 }
 
-/* 12. Responsive Design */
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        gap: 10px;
-    }
-
+/* Mobile screen */
+@media (max-width: 700px) {
     header h1 {
-        font-size: 20px;
+        font-size: 24px;
     }
 
-    nav {
-        text-align: center;
+    main {
+        grid-template-columns: 1fr;
+        margin: 30px auto;
+        gap: 20px;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 5px;
-    }
-
-    body > section:nth-of-type(1) {
-        margin-top: 120px;
-    }
-
-    body > section:nth-of-type(1) h2 {
-        font-size: 28px;
-    }
-
-    section {
-        padding: 40px 4%;
-    }
-
-    #booking {
-        padding-top: 150px;
-    }
-
-    table {
-        font-size: 12px;
-    }
-
-    th, td {
-        padding: 8px 5px;
+    .booking-card,
+    .summary-card {
+        padding: 22px;
     }
 }
